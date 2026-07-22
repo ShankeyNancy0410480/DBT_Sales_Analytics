@@ -1,0 +1,65 @@
+version: 2
+
+models:
+
+  - name: mart_Sales
+    description: >
+      Sales Mart containing customer, product, and sales metrics
+      used for reporting, KPI analysis, dashboarding, and
+      business performance monitoring.
+
+    columns:
+
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: Customer business key.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('Dim_Customer')
+                field: customer_id
+
+      - name: product_id
+        description: Product business key.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('Dim_Products')
+                field: product_id
+
+      - name: customer_sk
+        description: Customer surrogate key.
+        tests:
+          - not_null
+
+      - name: product_sk
+        description: Product surrogate key.
+        tests:
+          - not_null
+
+      - name: order_date
+        description: Transaction date.
+        tests:
+          - not_null
+
+      - name: quantity
+        description: Ordered quantity.
+        tests:
+          - not_null
+
+      - name: sales_amount
+        description: Total sales amount.
+        tests:
+          - not_null
+
+      - name: gross_sales_amount
+        description: Quantity multiplied by product price.
+        tests:
+          - not_null

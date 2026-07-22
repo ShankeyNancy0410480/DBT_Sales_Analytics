@@ -1,0 +1,5 @@
+status,status_description,is_active
+ACTIVE,Active Customer,TRUE
+INACTIVE,Inactive Customer,FALSE
+SUSPENDED,Suspended Customer,FALSE
+PROSPECT,Prospect Customer,TRUE
