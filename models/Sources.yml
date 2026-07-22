@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: prestage
-    description: Raw data loaded from  cloud storage into the Snowflake PRESTAGE schema.
+    description: Raw data loaded from Azure  cloud storage into the Snowflake PRESTAGE schema.
 
     database: "{{ target.database }}"
     schema: PRESTAGE
