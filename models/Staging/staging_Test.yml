@@ -1,0 +1,119 @@
+version: 2
+
+models:
+
+  - name: stg_customers
+    description: Cleansed and standardized customer data from the PRESTAGE layer.
+
+    columns:
+
+      - name: customer_id
+        description: Unique identifier for a customer.
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_name
+        description: Full name of the customer.
+        tests:
+          - not_null
+
+      - name: email
+        description: Customer email address.
+        tests:
+          - not_null
+
+      - name: country
+        description: Country associated with the customer.
+        tests:
+          - not_null
+
+      - name: status
+        description: Current customer status.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - ACTIVE
+                  - INACTIVE
+
+      - name: modified_date
+        description: Timestamp when the customer record was last modified.
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: Cleansed and standardized product master data from the PRESTAGE layer.
+
+    columns:
+
+      - name: product_id
+        description: Unique identifier for a product.
+        tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: Product name.
+        tests:
+          - not_null
+
+      - name: category
+        description: Product category.
+        tests:
+          - not_null
+
+      - name: price
+        description: Product unit price.
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: Cleansed and standardized sales order transaction data from the PRESTAGE layer.
+
+    columns:
+
+      - name: order_id
+        description: Unique identifier for an order.
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Customer who placed the order.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: product_id
+        description: Product associated with the order.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: order_date
+        description: Date when the order was placed.
+        tests:
+          - not_null
+
+      - name: quantity
+        description: Quantity of products ordered.
+        tests:
+          - not_null
+
+      - name: sales_amount
+        description: Total sales amount for the order.
+        tests:
+          - not_null
+
+      - name: load_ts
+        description: Timestamp when the record was loaded into PRESTAGE.
+        tests:
+          - not_null

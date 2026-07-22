@@ -1,0 +1,131 @@
+version: 2
+
+models:
+
+  # =====================================================
+  # CUSTOMER DIMENSION
+  # =====================================================
+
+  - name: Dim_Customer
+    description:
+                Customer Dimension containing cleansed and standardized
+                customer master data.
+
+    columns:
+
+      - name: customer_id
+        description: Unique business identifier of customer.
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_sk
+        description: Surrogate key for customer generated from mD5 function.
+        tests:
+          - not_null
+          - unique
+
+      - name: email
+        description: Customer email address.
+        tests:
+          - not_null
+          - valid_email
+      - name: status
+        description: Customer status.
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - ACTIVE
+                  - INACTIVE
+
+      - name: country
+        description: Customer country.
+        tests:
+          - not_null
+
+
+  # =====================================================
+  # PRODUCT DIMENSION
+  # =====================================================
+
+  - name: Dim_Products
+    description:
+                Product Dimension containing product hierarchy and
+                product master information.
+
+    columns:
+
+      - name: product_id
+        description: Unique business identifier of product.
+        tests:
+          - not_null
+          - unique
+
+      - name: product_sk
+        description: Surrogate key for product generated from mD5 function..
+        tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        description: Product name.
+        tests:
+          - not_null
+
+      - name: price
+        description: Product selling price.
+        tests:
+          - not_null
+
+
+  # =====================================================
+  # SALES FACT
+  # =====================================================
+
+  - name: Fact_Orders
+    description: 
+                Sales transaction fact table containing order-level
+                measures and foreign keys used for reporting.
+
+
+    columns:
+
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: Foreign key to customer dimension.
+        tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('Dim_Customer')
+                field: customer_id
+
+      - name: product_id
+        description: Foreign key to product dimension.
+        tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('Dim_Products')
+                field: product_id
+
+      - name: order_date
+        description: Order creation date.
+        tests:
+          - not_null
+
+      - name: sales_amount
+        description: Order sales amount.
+        tests:
+          - not_null
+
+      - name: quantity
+        description: Ordered quantity.
+        tests:
+          - not_null

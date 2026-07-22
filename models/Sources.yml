@@ -1,0 +1,85 @@
+version: 2
+
+sources:
+  - name: prestage
+    description: Raw data loaded from cloud storage into the Snowflake PRESTAGE schema.
+
+    database: "{{ target.database }}"
+    schema: PRESTAGE
+
+    tables:
+
+      - name: CUSTOMERS
+        description: Raw customer master data.
+
+        columns:
+
+          - name: CUSTOMER_ID
+            description: Unique identifier for a customer.
+            tests:
+              - unique
+              - not_null
+
+          - name: CUSTOMER_NAME
+            description: Full name of the customer.
+
+          - name: EMAIL
+            description: Customer email address.
+
+          - name: COUNTRY
+            description: Customer country of residence.
+
+          - name: STATUS
+            description: Current status of the customer.
+
+          - name: MODIFIED_DATE
+            description: Timestamp when the customer record was last modified.
+
+      - name: PRODUCTS
+        description: Raw product master data.
+
+        columns:
+
+          - name: PRODUCT_ID
+            description: Unique identifier for a product.
+            tests:
+              - unique
+              - not_null
+
+          - name: PRODUCT_NAME
+            description: Name of the product.
+
+          - name: CATEGORY
+            description: Product category.
+
+          - name: PRICE
+            description: Product unit price.
+
+      - name: ORDERS
+        description: Raw sales order transaction data.
+
+        columns:
+
+          - name: ORDER_ID
+            description: Unique identifier for an order.
+            tests:
+              - unique
+              - not_null
+
+          - name: CUSTOMER_ID
+            description: Customer associated with the order.
+
+          - name: PRODUCT_ID
+            description: Product associated with the order.
+
+          - name: ORDER_DATE
+            description: Date on which the order was placed.
+
+          - name: QUANTITY
+            description: Quantity ordered.
+
+          - name: SALES_AMOUNT
+            description: Total sales amount for the order.
+
+          - name: LOAD_TS
+            description: Timestamp when the record was loaded into the PRESTAGE layer.
