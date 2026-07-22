@@ -4,7 +4,7 @@ sources:
   - name: prestage
     description: Raw data loaded from Azure cloud storage into the Snowflake PRESTAGE schema.
 
-    database: "{{ target.database }}"
+    database: "{{ var('source_database', 'SALES_DEV') }}"
     schema: PRESTAGE
 
     tables:
